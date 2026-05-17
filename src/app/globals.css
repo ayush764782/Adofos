@@ -1,49 +1,133 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   AdofOS Design System — Tailwind v4 CSS-first config
+   ============================================================ */
+
+@theme {
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Brand Colors */
+  --color-brand-labs: #6366f1;
+  --color-brand-labs-subtle: oklch(0.55 0.2 270 / 0.12);
+  --color-brand-media: #ec4899;
+  --color-brand-media-subtle: oklch(0.65 0.25 340 / 0.12);
+
+  /* Surface Colors (Dark) */
+  --color-surface-0: #07070c;
+  --color-surface-1: #0d0d14;
+  --color-surface-2: #13131d;
+  --color-surface-3: #1a1a27;
+  --color-surface-4: #222231;
+  --color-surface-hover: #2a2a3c;
+
+  /* Border Colors */
+  --color-edge-1: oklch(0.9 0 0 / 0.06);
+  --color-edge-2: oklch(0.9 0 0 / 0.10);
+  --color-edge-focus: oklch(0.65 0.2 270 / 0.5);
+
+  /* Text Colors */
+  --color-ink-1: #f0f0f5;
+  --color-ink-2: #a0a0b8;
+  --color-ink-3: #6b6b80;
+
+  /* Semantic Colors */
+  --color-accent: #6366f1;
+  --color-accent-hover: #818cf8;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Layout */
+  --sidebar-w: 260px;
+  --sidebar-collapsed: 72px;
+  --header-h: 64px;
+  --chat-w: 400px;
+
+  /* Animations */
+  --animate-fade-in: fade-in 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-right: slide-right 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pulse-slow: pulse-slow 2s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* --- Keyframes --- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-html {
-  height: 100%;
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* --- Google Fonts --- */
 
-@media (prefers-color-scheme: dark) {
+/* --- Base Overrides --- */
+@layer base {
   html {
-    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
+
+  body {
+    background: var(--color-surface-0);
+    color: var(--color-ink-1);
+    font-family: var(--font-sans);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-edge-2); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-3); }
+
+  /* Focus */
+  :focus-visible {
+    outline: 2px solid var(--color-edge-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* --- Utility extensions --- */
+@utility glass {
+  background: oklch(0.15 0.01 270 / 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-edge-1);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-surface-3) 25%, var(--color-surface-hover) 50%, var(--color-surface-3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+@utility gradient-brand {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+}
+
+@utility gradient-glow {
+  background: radial-gradient(ellipse at 50% 0%, oklch(0.55 0.2 270 / 0.08) 0%, transparent 60%);
 }
